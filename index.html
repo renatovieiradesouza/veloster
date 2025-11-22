@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocímetro Neon Sistema</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="speedometer">
+
+        <!-- Anéis neon -->
+        <div class="neon-rings">
+            <div class="ring ring1"></div>
+            <div class="ring ring2"></div>
+            <div class="ring ring3"></div>
+        </div>
+
+        <!-- Círculo interno -->
+        <div class="inner-circle" id="inner-circle"></div>
+
+        <!-- Overlay vermelho -->
+        <div class="red-overlay" id="red-overlay"></div>
+
+        <!-- Linhas azuis de saúde OK -->
+        <div class="health-lines" id="health-lines">
+            <div class="health-line"></div>
+            <div class="health-line"></div>
+            <div class="health-line"></div>
+            <div class="health-line"></div>
+            <div class="health-line"></div>
+        </div>
+
+        <!-- Canvas do medidor -->
+        <canvas id="gauge" width="360" height="360"></canvas>
+
+        <!-- Agulha RAM (atrás) -->
+        <div class="needle needle-ram" id="needle-ram"></div>
+
+        <!-- Agulha CPU (frente) -->
+        <div class="needle needle-cpu" id="needle-cpu"></div>
+
+        <!-- Centro das agulhas -->
+        <div class="needle-center"></div>
+
+        <!-- Display central -->
+        <div class="center-display">
+            <div class="main-value" id="main-value">0</div>
+            <div class="main-label">%</div>
+        </div>
+
+        <!-- Info bottom -->
+        <div class="bottom-info">
+            <div class="info-item">
+                <div class="info-indicator indicator-cpu"></div>
+                <div class="info-content">
+                    <div class="info-label">CPU</div>
+                    <div class="info-value" id="cpu-value">0%</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-indicator indicator-ram"></div>
+                <div class="info-content">
+                    <div class="info-label">RAM</div>
+                    <div class="info-value" id="ram-value">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <script src="renderer.js"></script>
+</body>
+
+</html>

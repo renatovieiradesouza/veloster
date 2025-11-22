@@ -1,0 +1,62 @@
+# Node modules
+data/node_modules/
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+coverage/
+*.lcov
+
+# Build outputs
+/dist/
+/build/
+/out/
+release/
+
+electron-builder.yml
+
+# Electron specific
+*.asar
+*.asar.unpacked/
+
+electron-out/
+build-resources/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.*
+
+# TypeScript
+*.tsbuildinfo
+
+# VS Code
+.vscode/
+
+# Optional caches
+.npm/
+.yarn/
+.pnpm-store/
+

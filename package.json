@@ -1,0 +1,18 @@
+{
+  "name": "velocimetro-system-monitor",
+  "version": "1.0.0",
+  "description": "Monitor de sistema com visual neon",
+  "author": "Renato",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "systeminformation": "^5.21.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.0"
+  }
+}

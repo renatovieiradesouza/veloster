@@ -1,0 +1,428 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: transparent;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    overflow: hidden;
+    position: relative;
+    -webkit-app-region: drag;
+    /* Allow dragging the window */
+    zoom: 0.8;
+}
+
+/* Overlay avermelhado de alerta */
+.alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center,
+            rgba(180, 0, 0, 0) 0%,
+            rgba(150, 0, 0, 0.15) 40%,
+            rgba(120, 0, 0, 0.25) 70%,
+            rgba(80, 0, 0, 0.35) 100%);
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.alert-overlay.active {
+    opacity: 1;
+}
+
+
+/* Velocímetro principal */
+.speedometer {
+    position: relative;
+    width: 470px;
+    height: 470px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    border: 10px solid #1a2332;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #0a0e1a 0%, #000000 100%);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Anéis neon externos */
+.neon-rings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+}
+
+.ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
+
+.ring1 {
+    width: 450px;
+    height: 450px;
+    border: 4px solid rgba(0, 230, 255, 0.8);
+    box-shadow:
+        0 0 20px rgba(0, 230, 255, 0.6),
+        0 0 40px rgba(0, 200, 255, 0.4),
+        inset 0 0 20px rgba(0, 230, 255, 0.2);
+}
+
+.ring2 {
+    width: 430px;
+    height: 430px;
+    border: 3px solid rgba(255, 40, 60, 0.8);
+    box-shadow:
+        0 0 15px rgba(255, 40, 60, 0.6),
+        inset 0 0 15px rgba(255, 40, 60, 0.2);
+}
+
+.ring3 {
+    width: 410px;
+    height: 410px;
+    border: 3px solid rgba(0, 180, 255, 0.6);
+    box-shadow:
+        0 0 10px rgba(0, 180, 255, 0.4),
+        inset 0 0 10px rgba(0, 180, 255, 0.2);
+}
+
+/* Círculo interno escuro */
+.inner-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle at 30% 30%, #1a2332 0%, #0d1520 50%, #050a12 100%);
+    border-radius: 50%;
+    box-shadow:
+        inset 0 0 60px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(0, 150, 200, 0.2);
+}
+
+/* Overlay avermelhado do velocímetro */
+.red-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle at 30% 30%,
+            rgba(80, 20, 20, 0.7) 0%,
+            rgba(60, 10, 10, 0.8) 50%,
+            rgba(40, 5, 5, 0.9) 100%);
+    border-radius: 50%;
+    box-shadow:
+        inset 0 0 60px rgba(100, 0, 0, 0.6),
+        0 0 40px rgba(200, 50, 50, 0.3);
+    opacity: 0;
+    transition: opacity 4s ease-in-out;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.red-overlay.active {
+    opacity: 1;
+}
+
+/* Linhas azuis de saúde OK */
+.health-lines {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity 2s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.health-lines.hidden {
+    opacity: 0;
+}
+
+.health-line {
+    position: absolute;
+    top: 50%;
+    left: -100%;
+    width: 2px;
+    height: 150px;
+    background: linear-gradient(to bottom,
+            transparent 0%,
+            rgba(0, 200, 255, 0.3) 20%,
+            rgba(0, 220, 255, 0.7) 50%,
+            rgba(0, 200, 255, 0.3) 80%,
+            transparent 100%);
+    transform: translateY(-50%);
+    box-shadow: 0 0 10px rgba(0, 220, 255, 0.5);
+    animation: linePass 3s ease-in-out infinite;
+}
+
+.health-line:nth-child(1) {
+    animation-delay: 0s;
+    height: 140px;
+}
+
+.health-line:nth-child(2) {
+    animation-delay: 0.6s;
+    height: 160px;
+}
+
+.health-line:nth-child(3) {
+    animation-delay: 1.2s;
+    height: 150px;
+}
+
+.health-line:nth-child(4) {
+    animation-delay: 1.8s;
+    height: 145px;
+}
+
+.health-line:nth-child(5) {
+    animation-delay: 2.4s;
+    height: 155px;
+}
+
+@keyframes linePass {
+    0% {
+        left: -10%;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 110%;
+        opacity: 0;
+    }
+}
+
+/* Canvas do medidor */
+canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+/* Agulhas */
+.needle {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+    z-index: 15;
+}
+
+/* Agulha CPU (vermelha pontuda) */
+.needle-cpu {
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 150px solid rgba(255, 40, 60, 1);
+    filter: drop-shadow(0 0 10px rgba(255, 40, 60, 1)) drop-shadow(0 0 20px rgba(255, 40, 60, 0.6));
+    transform: translateX(-50%) rotate(-120deg);
+    z-index: 16;
+}
+
+/* Agulha RAM (azul pontuda) */
+.needle-ram {
+    width: 0;
+    height: 0;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-bottom: 130px solid rgba(0, 220, 255, 1);
+    filter: drop-shadow(0 0 10px rgba(0, 220, 255, 1)) drop-shadow(0 0 20px rgba(0, 220, 255, 0.6));
+    transform: translateX(-50%) rotate(-120deg);
+    z-index: 15;
+}
+
+/* Centro das agulhas */
+.needle-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle,
+            rgba(200, 220, 255, 1),
+            rgba(100, 150, 200, 0.8));
+    border-radius: 50%;
+    box-shadow:
+        0 0 30px rgba(150, 200, 255, 0.8),
+        inset 0 0 10px rgba(255, 255, 255, 0.5);
+    z-index: 20;
+}
+
+/* Display central */
+.center-display {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+}
+
+.main-value {
+    font-size: 5em;
+    font-weight: bold;
+    line-height: 1;
+    color: rgba(220, 240, 255, 1);
+    text-shadow: 0 0 20px rgba(150, 200, 255, 0.8);
+    margin-bottom: 5px;
+}
+
+.main-label {
+    font-size: 1.2em;
+    color: rgba(150, 180, 220, 0.8);
+    text-transform: lowercase;
+}
+
+/* Informações na parte inferior interna */
+.bottom-info {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 10;
+}
+
+.info-item {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.indicator-cpu {
+    background: rgba(255, 40, 60, 1);
+    box-shadow: 0 0 10px rgba(255, 40, 60, 1);
+}
+
+.indicator-ram {
+    background: rgba(0, 230, 255, 1);
+    box-shadow: 0 0 10px rgba(0, 230, 255, 1);
+}
+
+.info-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.info-label {
+    font-size: 0.65em;
+    color: rgba(150, 170, 200, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info-value {
+    font-size: 1em;
+    font-weight: bold;
+    color: rgba(200, 220, 240, 1);
+}
+
+/* Controles externos */
+.bottom-controls {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.date-display,
+.bitcoin-display {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, rgba(20, 30, 50, 0.95), rgba(15, 25, 40, 1));
+    border: 2px solid rgba(0, 180, 255, 0.4);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(0, 180, 255, 0.2);
+    min-width: 230px;
+}
+
+.date-icon,
+.bitcoin-icon {
+    font-size: 1.8em;
+    text-shadow: 0 0 12px currentColor;
+}
+
+.date-icon {
+    color: rgba(0, 230, 255, 1);
+}
+
+.bitcoin-icon {
+    color: rgba(255, 190, 0, 1);
+}
+
+.date-info,
+.bitcoin-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.date-label,
+.bitcoin-label {
+    font-size: 0.7em;
+    color: rgba(150, 180, 220, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.date-value,
+.bitcoin-value {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: rgba(220, 240, 255, 1);
+    text-shadow: 0 0 8px rgba(150, 200, 255, 0.4);
+    letter-spacing: 0.5px;
+}
