@@ -98,6 +98,15 @@ function updateDisplay(cpuPercent, ramPercent) {
 drawGauge();
 
 // Receber dados do processo principal
+// Receber dados do processo principal
 ipcRenderer.on('system-data', (event, data) => {
     updateDisplay(data.cpu, data.ram);
 });
+
+// Close Button Logic
+const closeBtn = document.getElementById('close-btn');
+if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+        ipcRenderer.send('close-app');
+    });
+}

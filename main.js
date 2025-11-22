@@ -6,8 +6,8 @@ let mainWindow;
 
 function createWindow() {
   mainWindow = new BrowserWindow({
-    width: 380,
-    height: 380,
+    width: 440,
+    height: 470,
     transparent: true,
     frame: false,
     resizable: false,
@@ -38,6 +38,10 @@ app.on('activate', function () {
   if (mainWindow === null) {
     createWindow();
   }
+});
+
+ipcMain.on('close-app', () => {
+  app.quit();
 });
 
 // System Data Monitoring
